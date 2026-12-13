@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIS Decision Pulse — Executive DSS & BI Platform</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <div>
+        <h1>MIS Decision Pulse</h1>
+        <p id="subtitleText">Kurumsal Karar Destek Sistemi &amp; İş Zekası Simülatörü</p>
+      </div>
+    </div>
+    <div class="actions">
+      <select id="regionFilter" aria-label="Bölge Filtresi">
+        <option value="ALL">Tüm Bölgeler / All Regions</option>
+        <option value="Marmara">Marmara</option>
+        <option value="Akdeniz">Akdeniz</option>
+        <option value="İç Anadolu">İç Anadolu</option>
+        <option value="Ege">Ege</option>
+      </select>
+      <button id="exportCsvBtn" class="btn btn-primary">⬇ CSV Rapor İndir</button>
+      <button id="themeToggleBtn" class="btn btn-ghost">☀ / 🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- KPI Grid -->
+    <section class="kpi-grid" aria-label="Temel Performans Göstergeleri">
+      <article class="kpi-card">
+        <span class="kpi-label">Tahmini Yıllık Gelir (ARR)</span>
+        <strong class="kpi-value" id="kpiRevenue">₺18.42M</strong>
+        <span class="kpi-delta positive" id="kpiRevenueDelta">+12.4% baz senaryoya göre</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">FAVÖK / EBITDA Marjı</span>
+        <strong class="kpi-value" id="kpiMargin">26.8%</strong>
+        <span class="kpi-delta positive" id="kpiMarginDelta">+2.1 puan optimizasyon</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Müşteri Elde Tutma (Retention)</span>
+        <strong class="kpi-value" id="kpiRetention">91.4%</strong>
+        <span class="kpi-delta positive" id="kpiRetentionDelta">Churn riski düşük</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Tedarik Zinciri SLA Uyumu</span>
+        <strong class="kpi-value" id="kpiSla">96.2%</strong>
+        <span class="kpi-delta neutral" id="kpiSlaDelta">Hedef eşik: ≥ 95.0%</span>
+      </article>
+    </section>
+
+    <!-- Simulator + Chart -->
+    <section class="workspace-grid">
+      <article class="panel">
+        <div class="panel-header">
+          <h2>🎛️ What-If Karar Simülatörü (DSS)</h2>
+          <button id="resetSimBtn" class="btn btn-sm">Sıfırla</button>
+        </div>
+        <p class="panel-desc">Fiyat elastikiyeti, pazarlama bütçesi ve müşteri sadakat yatırımlarını değiştirerek finansal etkileri anlık simüle edin.</p>
+
+        <div class="control-group">
+          <div class="control-row">
+            <label for="priceSlider">Fiyat Politikası Değişimi</label>
+            <span id="priceVal" class="badge">0%</span>
+          </div>
+          <input type="range" id="priceSlider" min="-15" max="20" value="0" step="1" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-row">
+            <label for="marketingSlider">Dijital Pazarlama Bütçesi</label>
+            <span id="marketingVal" class="badge">+10%</span>
+          </div>
+          <input type="range" id="marketingSlider" min="-30" max="50" value="10" step="5" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-row">
+            <label for="retentionSlider">Müşteri Sadakat &amp; CRM Yatırımı</label>
+            <span id="retentionVal" class="badge">+15%</span>
+          </div>
+          <input type="range" id="retentionSlider" min="0" max="40" value="15" step="5" />
+        </div>
+
+        <div class="decision-box" id="decisionRecommendation">
+          <strong>📌 YBS Karar Önerisi:</strong> Mevcut parametrelerle gelir büyümesi ve kârlılık dengeli. Sadakat yatırımı müşteri kayıp oranını güvenli eşikte tutuyor.
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-header">
+          <h2>📈 Çeyreklik Gelir &amp; Hedef Projeksiyonu (Milyon ₺)</h2>
+          <span class="legend"><i class="dot-actual"></i> Simüle Edilen &nbsp; <i class="dot-target"></i> Baz Hedef</span>
+        </div>
+        <div id="chartContainer" class="chart-wrap"></div>
+      </article>
+    </section>
+
+    <!-- Regional Breakdown Table -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>🏢 Bölgesel Birim &amp; Kanal Performans Matrisi</h2>
+        <input type="search" id="searchInput" placeholder="Bölge veya kanal ara..." class="search-input" />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Bölge</th>
+              <th>Kanal</th>
+              <th>Baz Gelir (₺)</th>
+              <th>Simüle Gelir (₺)</th>
+              <th>Brüt Marj (%)</th>
+              <th>SLA (%)</th>
+              <th>Karar Durumu</th>
+            </tr>
+          </thead>
+          <tbody id="performanceTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>MIS Decision Pulse · Engineered by <strong>Şükran Çay (@caysukran)</strong> · Management Information Systems Portfolio</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
